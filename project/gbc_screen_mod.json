@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "id": "gbc_screen_mod",
+  "name": "ESP32-P4 GBC Screen Mod",
+  "status": "product_repo_scaffold",
+  "description": "Dedicated Game Boy Color LCD capture and SPI LCD output project with explicit lab, telemetry, and production firmware flavors.",
+  "source": {
+    "block": "gbc_lcd_source",
+    "profile": "profiles/gbc_lcd.json"
+  },
+  "processing": [],
+  "destination": {
+    "block": "spi_lcd_destination",
+    "profile": "profiles/spi_lcd_destination.json"
+  },
+  "mcu_blocks": [
+    "HP RISC-V x2",
+    "L2MEM / Cache",
+    "GPIO Matrix / IO MUX",
+    "GDMA",
+    "LCD_CAM",
+    "SPI",
+    "Internal DMA RAM",
+    "PSRAM",
+    "USB Serial/JTAG"
+  ],
+  "build_profiles": {
+    "lab": {
+      "name": "Lab",
+      "role": "lab",
+      "description": "Interactive research firmware for probing, live monitor capture, validation, and destination experiments."
+    },
+    "telemetry": {
+      "name": "Telemetry",
+      "role": "telemetry",
+      "description": "Selectable runtime observation firmware for chosen ESP32-P4 blocks while keeping the runtime close to product behavior."
+    },
+    "production": {
+      "name": "Production",
+      "role": "production",
+      "description": "Clean deployable source-to-destination firmware with the lab control path removed from the hot path.",
+      "known_good_restore_command": "DEST_SPI_LCD_RAW_SPI=1 DEST_SPI_LCD_PCLK_HZ=70000000 PRODUCTION_MIRROR_MODE=2 ./scripts/flash_production_mirror.sh ${ESP32P4_PORT}"
+    }
+  },
+  "evidence": [
+    "docs/recovery.md",
+    "docs/build_profiles.md",
+    "docs/implementation_model.md",
+    "../esp32_mod_lab/CODEX_HANDOFF.md"
+  ]
+}
